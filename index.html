@@ -25,6 +25,7 @@ p{margin:0;color:var(--muted)}
 label{font-weight:600;font-size:15px}
 input[type=password],input[type=text]{width:100%;font:inherit;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.campo{position:relative} .campo input{padding-right:96px} .ver{position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:8px 12px;background:transparent;color:var(--accent);font-size:15px;font-weight:650;border-radius:8px} .ver:focus-visible{outline:2px solid var(--accent)}
 .lembrar{display:flex;align-items:center;gap:10px;font-weight:500;color:var(--muted)} .lembrar input{width:20px;height:20px;accent-color:var(--accent)}
 button{font:inherit;font-weight:650;padding:14px;border:0;border-radius:12px;background:var(--accent);color:#fff;cursor:pointer}
 button:disabled{opacity:.6}
@@ -37,7 +38,7 @@ button:disabled{opacity:.6}
   <h1>Rota Floripa</h1>
   <p>Digite a senha de 4 palavras para abrir o mapa.</p>
   <label for="s">Senha</label>
-  <input id="s" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+  <div class="campo"><input id="s" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button type="button" id="v" class="ver" aria-controls="s" aria-pressed="false">Mostrar</button></div>
   <label class="lembrar"><input id="l" type="checkbox" checked>Lembrar neste aparelho</label>
   <button id="b" type="submit">Abrir</button>
   <div class="erro" id="e" role="alert"></div>
@@ -54,6 +55,7 @@ var g=guardada();
 if(g&&window.crypto&&crypto.subtle){crypto.subtle.importKey("raw",bytes(g),"AES-GCM",false,["decrypt"]).then(abrir).catch(function(){try{localStorage.removeItem(KEY)}catch(x){}})}
 var f=document.getElementById("f"),s=document.getElementById("s"),e=document.getElementById("e"),b=document.getElementById("b");
 s.addEventListener("input",function(){e.textContent=""});
+var v=document.getElementById("v");v.addEventListener("click",function(){var m=s.type==="password";s.type=m?"text":"password";v.textContent=m?"Ocultar":"Mostrar";v.setAttribute("aria-pressed",String(m));s.focus()});
 f.addEventListener("submit",function(ev){ev.preventDefault();
  if(!window.crypto||!crypto.subtle){e.textContent="Este navegador não abre o mapa. Use o Safari ou o Chrome atualizado.";return}
  var senha=s.value.trim().toLowerCase().replace(/\s+/g," ");if(!senha){e.textContent="Digite a senha.";return}
